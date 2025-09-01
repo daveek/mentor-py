@@ -1,0 +1,21 @@
+[project]
+name = "pricing-payments-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "tenacity",      # retries
+  "pybreaker",     # circuit breaker
+  "structlog",     # structured logging
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --maxfail=1 --disable-warnings"
